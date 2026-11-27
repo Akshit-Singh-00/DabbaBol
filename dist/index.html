@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183e33">
+  <meta name="description" content="Speak an order change. Confirm it. Pack the right lunch. DabbaBol is a voice-first packing list for home tiffin kitchens.">
+  <title>DabbaBol · Your kitchen, in order</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="DabbaBol home"><span class="brand-mark" aria-hidden="true">◒</span><span>DabbaBol<span class="brand-hindi" lang="hi">बोलो. बनाओ. भेजो.</span></span></a>
+    <div class="kitchen-label">YOUR WORKSPACE</div>
+    <div class="nav-current"><span aria-hidden="true">▦</span> Lunch packing</div>
+    <div class="sidebar-note"><div class="small-orbit" aria-hidden="true">◉</div><h2>Busy hands.<br>Just speak.</h2><p>Your next order change is one conversation away.</p></div>
+    <div class="sidebar-footer"><span class="demo-dot"></span> Demo kitchen <p>Sample customers · saved on this device</p></div>
+  </aside>
+
+  <main>
+    <header class="topbar"><span>Kitchen workspace <span class="slash">/</span> Lunch</span><button class="text-button" id="help-button" aria-haspopup="dialog">How to use</button></header>
+    <section class="page-heading"><div><p class="eyebrow">SPEAK. CONFIRM. PACK.</p><h1>Your kitchen,<br class="mobile-break"> in order.</h1><p class="subtitle">A little less checking. A lot more cooking.</p></div><div class="kitchen-seal" aria-hidden="true"><span>गरमा गरम</span><strong>Made for<br>your kitchen</strong><span>FRESH EVERY DAY</span></div></section>
+
+    <div id="storage-warning" class="notice" hidden></div>
+    <div class="workspace-grid">
+      <section class="voice-card" aria-labelledby="voice-title">
+        <div class="card-heading"><div><p class="eyebrow">YOUR VOICE ASSISTANT</p><h2 id="voice-title">Bolkar badlein <span lang="hi">बोलकर बदलें</span></h2></div><span class="language-label">हिं + EN</span></div>
+        <div class="voice-stage"><div class="mic-halo"><button id="mic-button" class="mic-button" aria-label="Start microphone" aria-pressed="false"><span aria-hidden="true">🎙</span></button></div><h3 id="mic-status">What’s changed for lunch?</h3><p id="mic-caption">Tap the mic and tell us. Hindi, English or a little of both.</p><div class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="assistant-message" role="status" aria-live="polite"><span class="assistant-symbol" aria-hidden="true">◒</span><p id="assistant-text">“Aaj Meera ka ek dabba kam, Arjun ka ek extra.”</p></div>
+        <div id="choices" class="choices"></div>
+        <form id="command-form"><label for="command">Type here or dictate with Wispr Flow</label><div class="input-row"><input id="command" name="command" autocomplete="off" placeholder="Say or type an order change…" maxlength="600"><button type="submit" id="send-button">Send</button></div></form>
+        <div class="voice-footer"><label class="audio-toggle"><input type="checkbox" id="read-aloud" checked> Read replies aloud</label><span>Lunch orders only</span></div>
+        <div class="examples"><span>TRY A SAMPLE</span><button data-example="Aaj Meera ka ek dabba kam, Arjun ka ek extra">Two order changes</button><button data-example="Arjun ka extra">Unclear quantity</button></div>
+        <div id="transcript-panel" class="transcript-panel" hidden><span>YOU SAID</span><p id="transcript"></p></div>
+      </section>
+
+      <section class="list-card" aria-labelledby="packing-title">
+        <div class="card-heading"><div><p class="eyebrow">READY FOR THE RIDER</p><h2 id="packing-title">Lunch packing list</h2></div><span class="meal-icon" aria-hidden="true">◷</span></div>
+        <div class="date-row"><div class="date-tabs" role="group" aria-label="Service day"><button id="today-button" class="active">Today</button><button id="tomorrow-button">Tomorrow</button></div><span id="date-label"></span></div>
+        <div class="total-row"><div><strong id="total-count">4</strong><span>dabbas to pack</span></div><span class="customer-total">3 customers</span></div>
+        <div class="list-columns"><span>CUSTOMER</span><span>BOXES</span></div>
+        <div id="customer-list"></div>
+        <div class="list-footer"><span id="save-status">Regular lunch orders</span><button class="text-button" id="print-button">Print list</button></div>
+        <div id="preview" class="preview" hidden><div class="preview-heading"><span>CHECK BEFORE SAVING</span><span id="preview-date"></span></div><div id="preview-changes"></div><p id="preview-total"></p><div class="confirmation-buttons"><button class="primary" id="confirm-button">Haan, confirm</button><button class="secondary" id="cancel-button">Rehne do</button></div><p class="preview-hint">You can also say “haan” or “rehne do”.</p></div>
+        <div id="pending-label" class="pending-label" hidden>Waiting for clarification. Your packing list is saved only after confirmation.</div>
+      </section>
+    </div>
+
+    <section class="history-section"><div class="history-heading"><h2>Recent changes</h2><button class="text-button" id="reset-button">Reset demo</button></div><div id="history-list"><p class="empty-history">Your confirmed changes will appear here.</p></div></section>
+    <footer class="page-footer"><span>DabbaBol <span class="footer-dot">·</span> Built for the lunch rush.</span><span>Prototype · This device’s kitchen</span></footer>
+  </main>
+
+  <dialog id="help-dialog"><div class="dialog-header"><h2>A quick kitchen walkthrough</h2><button id="close-help" class="close-button" aria-label="Close help">×</button></div><p>Use the mic, or dictate into the text field with Wispr Flow. This prototype recognizes the three sample customers and lunch orders for today or tomorrow.</p><ol><li>Say <strong>“Aaj Meera ka ek dabba kam, Arjun ka ek extra.”</strong></li><li>When asked which Meera, say <strong>“Shah wali.”</strong></li><li>Review the date and quantities, then say <strong>“haan.”</strong></li></ol><p>The packing list becomes Meera Shah 1, Meera Rao 1 and Arjun Das 2. The total stays at four.</p><h3>Other things to try</h3><p>“Kal Arjun ka ek extra” changes tomorrow. “Meera Shah ke sirf do dabbe” sets a final quantity. “Rehne do” discards a pending change.</p><h3>Microphone and data</h3><p>Microphone input needs a supported browser, microphone permission and usually an internet connection. Your browser’s speech service may process the audio. Order parsing runs on this device without a paid AI service. Sample orders are saved in this browser. Other devices have separate lists.</p><p>In a noisy kitchen, unclear input prompts a targeted question. Always check names and quantities before confirming.</p><button class="primary" id="start-demo">Try the kitchen demo</button></dialog>
+  <dialog id="reset-dialog"><h2>Reset the demo kitchen?</h2><p>This clears this device’s sample order changes and history. All three customers return to their regular orders.</p><div class="confirmation-buttons"><button id="confirm-reset" class="primary">Reset sample orders</button><button id="cancel-reset" class="secondary">Keep my changes</button></div></dialog>
+</body>
+</html>
