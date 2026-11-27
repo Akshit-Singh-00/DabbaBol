@@ -57,4 +57,5 @@ Live microphone recognition requires testing with a human speaker and permission
 
 ## Hackathon submission
 
-Use a public GitHub copy of this source, a public/unlisted YouTube walkthrough of at most three minutes, and a PDF pitch deck. The prototype's private Sites preview is for owner review. A judge-facing live link must be publicly accessible if included. Final submission is a separate action in the Scaler dashboard.
+Use a public GitHub copy of this source, a public/unlisted YouTube walkthrough of at most three minutes, and a PDF pitch deck. Public demo: https://dabbabol-akshit-kitchen.gurnaninikhil898.chatgpt.site/ . Final submission is a separate action in the Scaler dashboard.
+
